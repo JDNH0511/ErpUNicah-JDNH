@@ -1,0 +1,28 @@
+@model ErpUnicah.Models.Cliente
+
+@{
+    ViewData["Title"] = "Detalles del cliente";
+}
+
+<h1>Detalles del cliente</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Nombre)</dt>
+    <dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Telefono)</dt>
+    <dd class="col-sm-9">@Model.Telefono</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Correo)</dt>
+    <dd class="col-sm-9">@Model.Correo</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Direccion)</dt>
+    <dd class="col-sm-9">@Model.Direccion</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Edad)</dt>
+    <dd class="col-sm-9">@Model.Edad</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Sexo)</dt>
+    <dd class="col-sm-9">@Model.Sexo</dd>
+    <dt class="col-sm-3">@Html.DisplayNameFor(model => model.Activo)</dt>
+    <dd class="col-sm-9">@(Model.Activo ? "Si" : "No")</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

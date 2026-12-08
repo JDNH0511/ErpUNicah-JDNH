@@ -1,0 +1,16 @@
+@model ErpUnicah.Models.MetodoPago
+
+@{
+    ViewData["Title"] = "Nuevo metodo de pago";
+}
+
+<h1>Nuevo metodo de pago</h1>
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <partial name="_Form" model="Model" />
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

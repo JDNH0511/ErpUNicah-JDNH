@@ -1,0 +1,23 @@
+@model ErpUnicah.Models.Impuesto
+
+@{
+    ViewData["Title"] = "Eliminar impuesto";
+}
+
+<h1>Eliminar impuesto</h1>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+<div class="alert alert-warning">
+    ¿Esta seguro de que desea eliminar <strong>@Model.Nombre</strong> (@Model.Tasa.ToString("0.##")%)?
+    @if ((int)ViewBag.ProductosAsociados > 0)
+    {
+        <span>Actualmente lo utilizan @ViewBag.ProductosAsociados producto(s); no se podrá eliminar hasta reasignarlos.</span>
+    }
+</div>
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <button type="submit" class="btn btn-danger" disabled="@((int)ViewBag.ProductosAsociados > 0)">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

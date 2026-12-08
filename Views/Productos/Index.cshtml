@@ -1,0 +1,55 @@
+@model IEnumerable<ErpUnicah.Models.Producto>
+
+@{
+    ViewData["Title"] = "Inventario";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Inventario</h1>
+    <a asp-action="Create" class="btn btn-primary">Nuevo producto</a>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<table class="table table-striped align-middle">
+    <thead>
+        <tr>
+            <th>Codigo</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Impuesto</th>
+            <th>Existencia por sucursal</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var producto in Model)
+        {
+            var existenciaBaja = producto.InventariosPorSucursal
+                .Any(inventario => inventario.Existencia <= inventario.ExistenciaMinima);
+            <tr class="@(existenciaBaja ? "table-danger" : "")">
+                <td>@producto.Codigo</td>
+                <td>@producto.Nombre</td>
+                <td>@producto.Precio.ToString("C2")</td>
+                <td>@producto.Impuesto?.Nombre (@(producto.Impuesto?.Tasa.ToString("0.##") ?? "0")%)</td>
+                <td>
+                    @foreach (var inventario in producto.InventariosPorSucursal.OrderBy(item => item.Sucursal?.Nombre))
+                    {
+                        <div>
+                            @inventario.Sucursal?.Nombre:
+                            <strong>@inventario.Existencia</strong>
+                            <span class="text-muted">(min. @inventario.ExistenciaMinima)</span>
+                        </div>
+                    }
+                </td>
+                <td class="text-nowrap">
+                    <a asp-action="Edit" asp-route-id="@producto.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="Delete" asp-route-id="@producto.Id" class="btn btn-sm btn-danger">Eliminar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

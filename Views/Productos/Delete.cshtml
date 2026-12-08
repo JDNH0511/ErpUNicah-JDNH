@@ -1,0 +1,28 @@
+@model ErpUnicah.Models.Producto
+
+@{
+    ViewData["Title"] = "Eliminar producto";
+}
+
+<h1>Eliminar producto</h1>
+<div class="alert alert-warning">
+    ¿Esta seguro de que desea eliminar el producto <strong>@Model.Nombre</strong>?
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Codigo</dt>
+    <dd class="col-sm-9">@Model.Codigo</dd>
+    <dt class="col-sm-3">Existencias por sucursal</dt>
+    <dd class="col-sm-9">
+        @foreach (var inventario in Model.InventariosPorSucursal)
+        {
+            <div>@inventario.Sucursal?.Nombre: @inventario.Existencia</div>
+        }
+    </dd>
+</dl>
+
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

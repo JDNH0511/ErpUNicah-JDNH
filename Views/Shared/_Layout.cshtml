@@ -1,0 +1,111 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ErpUnicah</title>
+    <script type="importmap"></script>
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/ErpUnicah.styles.css" asp-append-version="true" />
+</head>
+<body>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="menu-toolbar">
+            <button class="sidebar-toggle" type="button" aria-controls="sidebar" aria-expanded="false" aria-label="Abrir menu">
+                <span class="menu-icon" aria-hidden="true">&#9776;</span>
+                <span>Menu</span>
+            </button>
+        </div>
+
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <a class="sidebar-brand" asp-controller="Home" asp-action="Index">
+                    ERP Unicah
+                </a>
+                <button class="sidebar-close" type="button" aria-label="Cerrar menu">&times;</button>
+            </div>
+
+            <nav class="sidebar-nav" aria-label="Menu principal">
+                <a asp-controller="Home" asp-action="Index">
+                    <span>Inicio</span>
+                </a>
+                <a asp-controller="Ventas" asp-action="Index">
+                    <span>Ventas</span>
+                </a>
+                <a asp-controller="Compras" asp-action="Index">
+                    <span>Compras</span>
+                </a>
+                <a asp-controller="Impuestos" asp-action="Index">
+                    <span>Impuestos</span>
+                </a>
+                <a asp-controller="Monedas" asp-action="Index">
+                    <span>Monedas</span>
+                </a>
+                <a asp-controller="MetodosPago" asp-action="Index">
+                    <span>Metodos de pago</span>
+                </a>
+                <a asp-controller="Sucursales" asp-action="Index">
+                    <span>Sucursales</span>
+                </a>
+                <a asp-controller="Inventarios" asp-action="Index">
+                    <span>Existencias por sucursal</span>
+                </a>
+                <a asp-controller="Productos" asp-action="Index">
+                    <span>Inventario</span>
+                </a>
+                <a asp-controller="Clientes" asp-action="Index">
+                    <span>Clientes</span>
+                </a>
+                <a asp-controller="Proveedores" asp-action="Index">
+                    <span>Proveedores</span>
+                </a>
+                <a asp-controller="CategoriasProveedor" asp-action="Index">
+                    <span>Categorias de proveedores</span>
+                </a>
+                <a asp-controller="Empleados" asp-action="Index">
+                    <span>Empleados</span>
+                </a>
+                @if (User.IsInRole("Admin"))
+                {
+                    <a asp-controller="Usuarios" asp-action="Index">
+                        <span>Usuarios</span>
+                    </a>
+                }
+                <a asp-controller="Home" asp-action="Privacy">
+                    <span>Privacidad</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-account">
+                <span class="sidebar-account-email">@User.Identity.Name</span>
+                <span class="sidebar-account-role">@(User.IsInRole("Admin") ? "Administrador" : "Empleado")</span>
+                <form asp-controller="Auth" asp-action="Logout" method="post">
+                    <button class="btn btn-outline-light btn-sm w-100" type="submit">Cerrar sesion</button>
+                </form>
+            </div>
+        </aside>
+
+        <div class="sidebar-overlay"></div>
+    }
+
+    <main class="main-content @(User.Identity?.IsAuthenticated == true ? string.Empty : "auth-content")" role="main">
+        @RenderBody()
+    </main>
+
+    <footer class="border-top footer text-muted">
+        <div class="container">
+            &copy; 2026 - ErpUnicah
+            @if (User.Identity?.IsAuthenticated == true)
+            {
+                <span> - <a asp-area="" asp-controller="Home" asp-action="Privacy">Privacidad</a></span>
+            }
+        </div>
+    </footer>
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

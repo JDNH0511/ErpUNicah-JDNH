@@ -1,0 +1,27 @@
+@model IEnumerable<ErpUnicah.Models.MetodoPago>
+
+@{
+    ViewData["Title"] = "Metodos de pago";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Metodos de pago</h1>
+    <a asp-action="Create" class="btn btn-primary">Nuevo metodo de pago</a>
+</div>
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+<table class="table table-striped">
+    <thead><tr><th>Nombre</th><th>Estado</th><th></th></tr></thead>
+    <tbody>
+        @foreach (var metodo in Model)
+        {
+            <tr>
+                <td>@metodo.Nombre</td>
+                <td>@(metodo.Activo ? "Activo" : "Inactivo")</td>
+                <td><a asp-action="Edit" asp-route-id="@metodo.Id" class="btn btn-sm btn-warning">Editar</a></td>
+            </tr>
+        }
+    </tbody>
+</table>

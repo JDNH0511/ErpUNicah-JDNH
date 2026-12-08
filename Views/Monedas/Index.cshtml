@@ -1,0 +1,33 @@
+@model IEnumerable<ErpUnicah.Models.Moneda>
+
+@{
+    ViewData["Title"] = "Monedas";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Monedas</h1>
+    <a asp-action="Create" class="btn btn-primary">Nueva moneda</a>
+</div>
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+<table class="table table-striped">
+    <thead>
+        <tr><th>Codigo</th><th>Nombre</th><th>Simbolo</th><th>Tasa por unidad en HNL</th><th>Estado</th><th></th></tr>
+    </thead>
+    <tbody>
+        @foreach (var moneda in Model)
+        {
+            <tr>
+                <td>@moneda.Codigo</td>
+                <td>@moneda.Nombre</td>
+                <td>@moneda.Simbolo</td>
+                <td>@moneda.TasaCambioHnl.ToString("N6")</td>
+                <td>@(moneda.Activa ? "Activa" : "Inactiva")</td>
+                <td><a asp-action="Edit" asp-route-id="@moneda.Id" class="btn btn-sm btn-warning">Editar</a></td>
+            </tr>
+        }
+    </tbody>
+</table>
+<p class="text-muted">La tasa indica cuantos lempiras hondurenos equivale una unidad de la moneda. HNL se mantiene en 1.</p>

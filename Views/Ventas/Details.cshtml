@@ -1,0 +1,60 @@
+@model ErpUnicah.Models.Venta
+
+@{
+    ViewData["Title"] = "Detalles de venta";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>@Model.NumeroFactura</h1>
+    <a asp-action="FacturaPdf" asp-route-id="@Model.Id" class="btn btn-danger" target="_blank">Descargar factura PDF</a>
+</div>
+
+<dl class="row">
+    <dt class="col-sm-3">Fecha</dt>
+    <dd class="col-sm-9">@Model.Fecha.ToString("dd/MM/yyyy HH:mm")</dd>
+    <dt class="col-sm-3">Cliente</dt>
+    <dd class="col-sm-9">@Model.Cliente?.Nombre</dd>
+    <dt class="col-sm-3">Direccion</dt>
+    <dd class="col-sm-9">@Model.Cliente?.Direccion</dd>
+    <dt class="col-sm-3">Sucursal</dt>
+    <dd class="col-sm-9">@Model.Sucursal?.Nombre</dd>
+    <dt class="col-sm-3">Metodo de pago</dt>
+    <dd class="col-sm-9">@Model.MetodoPago?.Nombre</dd>
+    <dt class="col-sm-3">Moneda</dt>
+    <dd class="col-sm-9">@Model.Moneda?.Codigo - @Model.Moneda?.Nombre</dd>
+    <dt class="col-sm-3">Tasa de cambio</dt>
+    <dd class="col-sm-9">1 @Model.Moneda?.Codigo = @Model.TasaCambio.ToString("N6") HNL</dd>
+</dl>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Producto</th>
+            <th>Cantidad</th>
+            <th>Precio unitario</th>
+            <th>Impuesto</th>
+            <th class="text-end">Subtotal</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var detalle in Model.Detalles)
+        {
+            <tr>
+                <td>@detalle.Producto?.Nombre</td>
+                <td>@detalle.Cantidad</td>
+                <td>@Model.Moneda?.Simbolo @detalle.PrecioUnitario.ToString("N2")</td>
+                <td>@(detalle.Exento ? "Exento" : $"{detalle.TasaImpuesto:0.##}%")</td>
+                <td class="text-end">@Model.Moneda?.Simbolo @detalle.Subtotal.ToString("N2")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<div class="text-end">
+    <p>Subtotal: @Model.Moneda?.Simbolo @Model.Subtotal.ToString("N2")</p>
+    <p>Impuestos: @Model.Moneda?.Simbolo @Model.Isv.ToString("N2")</p>
+    <p><strong>Total: @Model.Moneda?.Simbolo @Model.Total.ToString("N2") @Model.Moneda?.Codigo</strong></p>
+    <p>Equivalente HNL: L @((Model.Total * Model.TasaCambio).ToString("N2"))</p>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

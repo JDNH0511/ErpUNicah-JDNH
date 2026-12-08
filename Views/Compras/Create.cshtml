@@ -1,0 +1,169 @@
+@model ErpUnicah.Models.CompraCreateViewModel
+
+@{
+    ViewData["Title"] = "Nueva compra";
+    var productos = (IEnumerable<ErpUnicah.Models.Producto>)ViewBag.Productos;
+    var impuestos = (IEnumerable<ErpUnicah.Models.Impuesto>)ViewBag.Impuestos;
+}
+
+<h1>Nueva compra</h1>
+<p class="text-muted">La compra quedara pendiente. El inventario se actualizara al recibirla.</p>
+<hr />
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="row">
+        <div class="mb-3 col-md-6">
+            <label class="form-label">Numero de compra</label>
+            <input class="form-control" value="Se asignara automaticamente al guardar" readonly />
+        </div>
+        <div class="mb-3 col-md-6">
+            <label asp-for="Fecha" class="form-label"></label>
+            <input asp-for="Fecha" class="form-control" type="date" />
+            <span asp-validation-for="Fecha" class="text-danger"></span>
+        </div>
+        <div class="mb-3 col-md-6">
+            <label asp-for="ProveedorId" class="form-label"></label>
+            <select asp-for="ProveedorId" asp-items="ViewBag.Proveedores" class="form-select">
+                <option value="">Seleccione un proveedor activo</option>
+            </select>
+            <span asp-validation-for="ProveedorId" class="text-danger"></span>
+        </div>
+        <div class="mb-3 col-md-6">
+            <label asp-for="MonedaId" class="form-label"></label>
+            <select asp-for="MonedaId" asp-items="ViewBag.Monedas" class="form-select"></select>
+            <span asp-validation-for="MonedaId" class="text-danger"></span>
+        </div>
+        <div class="mb-3 col-md-6">
+            <label asp-for="MetodoPagoId" class="form-label"></label>
+            <select asp-for="MetodoPagoId" asp-items="ViewBag.MetodosPago" class="form-select"></select>
+            <span asp-validation-for="MetodoPagoId" class="text-danger"></span>
+        </div>
+        <div class="mb-3 col-md-6">
+            <label asp-for="SucursalId" class="form-label"></label>
+            <select asp-for="SucursalId" asp-items="ViewBag.Sucursales" class="form-select"></select>
+            <span asp-validation-for="SucursalId" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="table-responsive">
+        <table class="table align-middle" id="detalles-table">
+            <thead>
+                <tr>
+                    <th>Producto e impuesto</th>
+                    <th style="width: 130px;">Cantidad</th>
+                    <th style="width: 180px;">Costo unitario</th>
+                    <th style="width: 100px;"></th>
+                </tr>
+            </thead>
+            <tbody>
+                @for (var i = 0; i < Model.Detalles.Count; i++)
+                {
+                    <tr>
+                        <td>
+                            <select name="Detalles[@i].ProductoId" class="form-select product-select">
+                                <option value="0">Seleccione un producto</option>
+                                @foreach (var producto in productos)
+                                {
+                                    <option value="@producto.Id" data-impuesto-id="@producto.ImpuestoId" selected="@(Model.Detalles[i].ProductoId == producto.Id)">
+                                        @producto.Nombre
+                                    </option>
+                                }
+                            </select>
+                            <select name="Detalles[@i].ImpuestoId" class="form-select tax-select mt-2" required>
+                                <option value="">Seleccione un impuesto</option>
+                                @foreach (var impuesto in impuestos)
+                                {
+                                    <option value="@impuesto.Id" selected="@(Model.Detalles[i].ImpuestoId == impuesto.Id)">
+                                        @impuesto.Nombre (@impuesto.Tasa.ToString("0.##")%)
+                                    </option>
+                                }
+                            </select>
+                        </td>
+                        <td>
+                            <input name="Detalles[@i].Cantidad" type="number" min="1" class="form-control" value="@Model.Detalles[i].Cantidad" />
+                        </td>
+                        <td>
+                            <input name="Detalles[@i].CostoUnitario" type="number" min="0.01" step="0.01" class="form-control" value="@Model.Detalles[i].CostoUnitario" />
+                        </td>
+                        <td><button type="button" class="btn btn-outline-danger btn-sm remove-row">Quitar</button></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+
+    <template id="row-template">
+        <tr>
+            <td>
+                <select class="form-select product-select" data-name="Detalles[{0}].ProductoId">
+                    <option value="0">Seleccione un producto</option>
+                    @foreach (var producto in productos)
+                    {
+                        <option value="@producto.Id" data-impuesto-id="@producto.ImpuestoId">@producto.Nombre</option>
+                    }
+                </select>
+                <select class="form-select tax-select mt-2" data-name="Detalles[{0}].ImpuestoId" required>
+                    <option value="">Seleccione un impuesto</option>
+                    @foreach (var impuesto in impuestos)
+                    {
+                        <option value="@impuesto.Id">@impuesto.Nombre (@impuesto.Tasa.ToString("0.##")%)</option>
+                    }
+                </select>
+            </td>
+            <td><input class="form-control" data-name="Detalles[{0}].Cantidad" type="number" min="1" value="1" /></td>
+            <td><input class="form-control" data-name="Detalles[{0}].CostoUnitario" type="number" min="0.01" step="0.01" value="0.01" /></td>
+            <td><button type="button" class="btn btn-outline-danger btn-sm remove-row">Quitar</button></td>
+        </tr>
+    </template>
+
+    <div class="mb-3">
+        <label asp-for="Observaciones" class="form-label"></label>
+        <textarea asp-for="Observaciones" class="form-control" rows="2"></textarea>
+        <span asp-validation-for="Observaciones" class="text-danger"></span>
+    </div>
+
+    <button type="button" id="add-row" class="btn btn-outline-primary mb-3">Agregar producto</button>
+    <div>
+        <button type="submit" class="btn btn-primary">Guardar compra pendiente</button>
+        <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const tableBody = document.querySelector("#detalles-table tbody");
+        const template = document.querySelector("#row-template");
+
+        function reindexRows() {
+            [...tableBody.querySelectorAll("tr")].forEach((row, index) => {
+                row.querySelectorAll("[name], [data-name]").forEach(element => {
+                    const name = element.getAttribute("data-name") || element.getAttribute("name");
+                    element.setAttribute("name", name.replace(/\d+/, index));
+                });
+            });
+        }
+
+        document.querySelector("#add-row").addEventListener("click", () => {
+            tableBody.insertAdjacentHTML("beforeend", template.innerHTML
+                .replaceAll("{0}", tableBody.querySelectorAll("tr").length));
+            reindexRows();
+        });
+
+        tableBody.addEventListener("click", event => {
+            if (event.target.classList.contains("remove-row") && tableBody.querySelectorAll("tr").length > 1) {
+                event.target.closest("tr").remove();
+                reindexRows();
+            }
+        });
+
+        tableBody.addEventListener("change", event => {
+            if (event.target.classList.contains("product-select")) {
+                const impuestoId = event.target.selectedOptions[0]?.dataset.impuestoId;
+                const impuestoSelect = event.target.closest("tr").querySelector(".tax-select");
+                impuestoSelect.value = impuestoId || "";
+            }
+        });
+    </script>
+}

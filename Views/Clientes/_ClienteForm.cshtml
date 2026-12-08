@@ -1,0 +1,41 @@
+@model ErpUnicah.Models.Cliente
+
+<div class="mb-3">
+    <label asp-for="Nombre" class="form-label"></label>
+    <input asp-for="Nombre" class="form-control" />
+    <span asp-validation-for="Nombre" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Telefono" class="form-label"></label>
+    <input asp-for="Telefono" class="form-control" />
+    <span asp-validation-for="Telefono" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Correo" class="form-label"></label>
+    <input asp-for="Correo" class="form-control" type="email" />
+    <span asp-validation-for="Correo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Direccion" class="form-label"></label>
+    <input asp-for="Direccion" class="form-control" />
+    <span asp-validation-for="Direccion" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Edad" class="form-label"></label>
+    <input asp-for="Edad" class="form-control" type="number" min="0" max="120" />
+    <span asp-validation-for="Edad" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Sexo" class="form-label"></label>
+    <select asp-for="Sexo" class="form-select">
+        <option value="">Seleccione una opcion</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Otro">Otro</option>
+    </select>
+    <span asp-validation-for="Sexo" class="text-danger"></span>
+</div>
+<div class="mb-3 form-check">
+    <input asp-for="Activo" class="form-check-input" />
+    <label asp-for="Activo" class="form-check-label"></label>
+</div>

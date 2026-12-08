@@ -1,0 +1,27 @@
+@model ErpUnicah.Models.Empleado
+
+@{
+    ViewData["Title"] = "Detalles del empleado";
+}
+
+<h1>Detalles del empleado</h1>
+<hr />
+
+@if (!string.IsNullOrEmpty(Model.Fotografia))
+{
+    <p><img src="@Model.Fotografia" alt="Fotografia de @Model.Nombre" class="employee-photo-preview" /></p>
+}
+
+<dl class="row">
+    <dt class="col-sm-3">Identidad</dt><dd class="col-sm-9">@Model.Identidad</dd>
+    <dt class="col-sm-3">Nombre</dt><dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Direccion</dt><dd class="col-sm-9">@Model.Direccion</dd>
+    <dt class="col-sm-3">Correo electronico</dt><dd class="col-sm-9">@Model.Correo</dd>
+    <dt class="col-sm-3">Telefono</dt><dd class="col-sm-9">@Model.Telefono</dd>
+    <dt class="col-sm-3">Sexo</dt><dd class="col-sm-9">@Model.Sexo</dd>
+    <dt class="col-sm-3">Fecha de nacimiento</dt><dd class="col-sm-9">@Model.FechaNacimiento.ToString("dd/MM/yyyy")</dd>
+    <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">@Model.Estado</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>

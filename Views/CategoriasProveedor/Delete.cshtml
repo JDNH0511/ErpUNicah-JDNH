@@ -1,0 +1,24 @@
+@model ErpUnicah.Models.CategoriaProveedor
+
+@{
+    ViewData["Title"] = "Eliminar categoria";
+    var proveedoresAsociados = (int)ViewBag.ProveedoresAsociados;
+}
+
+<h1>Eliminar categoria</h1>
+@if (TempData["Error"] != null)
+{
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+<div class="alert alert-warning">
+    ¿Esta seguro de que desea eliminar la categoria <strong>@Model.Nombre</strong>?
+    @if (proveedoresAsociados > 0)
+    {
+        <span>Esta asignada a @proveedoresAsociados proveedor(es); reasignelos antes de eliminarla.</span>
+    }
+</div>
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <button type="submit" class="btn btn-danger" disabled="@(proveedoresAsociados > 0)">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

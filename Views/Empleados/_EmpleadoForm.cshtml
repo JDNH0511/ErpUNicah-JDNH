@@ -1,0 +1,63 @@
+@model ErpUnicah.Models.Empleado
+
+<div class="mb-3">
+    <label asp-for="Identidad" class="form-label"></label>
+    <input asp-for="Identidad" class="form-control" />
+    <span asp-validation-for="Identidad" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Nombre" class="form-label"></label>
+    <input asp-for="Nombre" class="form-control" />
+    <span asp-validation-for="Nombre" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Direccion" class="form-label"></label>
+    <textarea asp-for="Direccion" class="form-control" rows="2"></textarea>
+    <span asp-validation-for="Direccion" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Correo" class="form-label"></label>
+    <input asp-for="Correo" class="form-control" type="email" />
+    <span asp-validation-for="Correo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Telefono" class="form-label"></label>
+    <input asp-for="Telefono" class="form-control" />
+    <span asp-validation-for="Telefono" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Sexo" class="form-label"></label>
+    <select asp-for="Sexo" class="form-select">
+        <option value="">Seleccione una opcion</option>
+        <option value="Masculino">Masculino</option>
+        <option value="Femenino">Femenino</option>
+        <option value="Otro">Otro</option>
+    </select>
+    <span asp-validation-for="Sexo" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="FechaNacimiento" class="form-label"></label>
+    <input asp-for="FechaNacimiento" class="form-control" type="date" />
+    <span asp-validation-for="FechaNacimiento" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="Estado" class="form-label"></label>
+    <select asp-for="Estado" class="form-select">
+        <option value="Activo">Activo</option>
+        <option value="Inactivo">Inactivo</option>
+        <option value="Suspendido">Suspendido</option>
+    </select>
+    <span asp-validation-for="Estado" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label for="fotografia" class="form-label">Fotografia (JPG, PNG o WEBP; maximo 5 MB)</label>
+    <input id="fotografia" name="fotografia" class="form-control" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" />
+    <span class="text-danger">@Html.ValidationMessage("fotografia")</span>
+</div>
+@if (!string.IsNullOrEmpty(Model.Fotografia))
+{
+    <div class="mb-3">
+        <p>Fotografia actual</p>
+        <img src="@Model.Fotografia" alt="Fotografia de @Model.Nombre" class="employee-photo-preview" />
+    </div>
+}

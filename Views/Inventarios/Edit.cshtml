@@ -1,0 +1,32 @@
+@model ErpUnicah.Models.InventarioSucursalViewModel
+
+@{
+    ViewData["Title"] = "Ajustar inventario";
+}
+
+<h1>Ajustar inventario</h1>
+<dl class="row">
+    <dt class="col-sm-3">Sucursal</dt><dd class="col-sm-9">@Model.Sucursal</dd>
+    <dt class="col-sm-3">Producto</dt><dd class="col-sm-9">@Model.Producto</dd>
+</dl>
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+    <input asp-for="Id" type="hidden" />
+    <input asp-for="Producto" type="hidden" />
+    <input asp-for="Sucursal" type="hidden" />
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+    <div class="mb-3">
+        <label asp-for="Existencia" class="form-label"></label>
+        <input asp-for="Existencia" class="form-control" type="number" min="0" />
+        <span asp-validation-for="Existencia" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="ExistenciaMinima" class="form-label"></label>
+        <input asp-for="ExistenciaMinima" class="form-control" type="number" min="0" />
+        <span asp-validation-for="ExistenciaMinima" class="text-danger"></span>
+    </div>
+    <button type="submit" class="btn btn-primary">Guardar</button>
+    <a asp-action="Index" asp-route-sucursalId="@Model.SucursalId" class="btn btn-secondary">Volver</a>
+</form>
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

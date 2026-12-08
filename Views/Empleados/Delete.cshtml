@@ -1,0 +1,22 @@
+@model ErpUnicah.Models.Empleado
+
+@{
+    ViewData["Title"] = "Eliminar empleado";
+}
+
+<h1>Eliminar empleado</h1>
+<div class="alert alert-warning">
+    ¿Esta seguro de que desea eliminar al empleado <strong>@Model.Nombre</strong>?
+</div>
+
+@if (!string.IsNullOrEmpty(Model.Fotografia))
+{
+    <p><img src="@Model.Fotografia" alt="Fotografia de @Model.Nombre" class="employee-photo-preview" /></p>
+}
+
+<p>Identidad: @Model.Identidad</p>
+<form asp-action="Delete" method="post">
+    <input asp-for="Id" type="hidden" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

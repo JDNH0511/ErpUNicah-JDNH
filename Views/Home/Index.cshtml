@@ -1,0 +1,244 @@
+@using System.Globalization
+@model DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var culture = CultureInfo.GetCultureInfo("es-HN");
+    var hayOperaciones = Model.Meses.Any(mes => mes.VentasHnl > 0 || mes.ComprasHnl > 0);
+}
+
+<div class="dashboard-heading">
+    <div>
+        <h1 class="h3 mb-1">Resumen del negocio</h1>
+        <p class="text-muted mb-0">Indicadores generales de ventas, compras e inventario.</p>
+    </div>
+    <span class="dashboard-date">@DateTime.Today.ToString("dd MMM yyyy", culture)</span>
+</div>
+
+<div class="row g-2 mb-3">
+    <div class="col-12 col-sm-6 col-xl-4">
+        <section class="dashboard-stat-card">
+            <span class="dashboard-stat-label">Productos</span>
+            <strong class="dashboard-stat-value">@Model.TotalProductos</strong>
+            <span class="dashboard-stat-note">Productos en el catalogo</span>
+        </section>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-4">
+        <section class="dashboard-stat-card dashboard-stat-sales">
+            <span class="dashboard-stat-label">Ventas del mes</span>
+            <strong class="dashboard-stat-value">@Model.VentasMesHnl.ToString("N2", culture) HNL</strong>
+            <span class="dashboard-stat-note">@Model.VentasMesCantidad operaciones</span>
+        </section>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-4">
+        <section class="dashboard-stat-card dashboard-stat-purchases">
+            <span class="dashboard-stat-label">Compras recibidas del mes</span>
+            <strong class="dashboard-stat-value">@Model.ComprasRecibidasMesHnl.ToString("N2", culture) HNL</strong>
+            <span class="dashboard-stat-note">@Model.ComprasRecibidasMesCantidad compras recibidas</span>
+        </section>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-4">
+        <section class="dashboard-stat-card @(Model.AlertasExistencia > 0 ? "dashboard-stat-warning" : string.Empty)">
+            <span class="dashboard-stat-label">Alertas de existencias</span>
+            <strong class="dashboard-stat-value">@Model.AlertasExistencia</strong>
+            <span class="dashboard-stat-note">Productos al minimo o por debajo</span>
+        </section>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-4">
+        <section class="dashboard-stat-card">
+            <span class="dashboard-stat-label">Clientes</span>
+            <strong class="dashboard-stat-value">@Model.TotalClientes</strong>
+            <span class="dashboard-stat-note">Clientes registrados</span>
+        </section>
+    </div>
+    <div class="col-12 col-sm-6 col-xl-4">
+        <section class="dashboard-stat-card">
+            <span class="dashboard-stat-label">Proveedores activos</span>
+            <strong class="dashboard-stat-value">@Model.ProveedoresActivos</strong>
+            <span class="dashboard-stat-note">Proveedores disponibles</span>
+        </section>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-xl-8">
+        <section class="dashboard-panel h-100">
+            <div class="dashboard-panel-heading">
+                <div>
+                    <h2 class="h6 mb-1">Ventas y compras</h2>
+                    <p class="text-muted small mb-0">Totales mensuales de los ultimos 6 meses, convertidos a HNL</p>
+                </div>
+                <div class="dashboard-legend" aria-label="Leyenda de la grafica">
+                    <span><i class="dashboard-legend-dot dashboard-chart-sales"></i>Ventas</span>
+                    <span><i class="dashboard-legend-dot dashboard-chart-purchases"></i>Compras recibidas</span>
+                </div>
+            </div>
+
+            @if (hayOperaciones)
+            {
+                <div class="dashboard-chart" role="img" aria-label="Grafica comparativa de ventas y compras recibidas en HNL">
+                    @foreach (var mes in Model.Meses)
+                    {
+                        var ventasHeight = mes.VentasPorcentaje.ToString("0.#", CultureInfo.InvariantCulture) + "%";
+                        var comprasHeight = mes.ComprasPorcentaje.ToString("0.#", CultureInfo.InvariantCulture) + "%";
+                        var ventasTitle = $"Ventas: {mes.VentasHnl.ToString("N2", culture)} HNL";
+                        var comprasTitle = $"Compras: {mes.ComprasHnl.ToString("N2", culture)} HNL";
+                        <div class="dashboard-chart-month">
+                            <div class="dashboard-chart-bars">
+                                <div class="dashboard-chart-bar dashboard-chart-sales" style="height: @ventasHeight" title="@ventasTitle"></div>
+                                <div class="dashboard-chart-bar dashboard-chart-purchases" style="height: @comprasHeight" title="@comprasTitle"></div>
+                            </div>
+                            <span class="dashboard-chart-label">@mes.Etiqueta</span>
+                        </div>
+                    }
+                </div>
+            }
+            else
+            {
+                <div class="dashboard-empty-state">Aun no hay ventas ni compras recibidas en este periodo.</div>
+            }
+        </section>
+    </div>
+
+    <div class="col-12 col-xl-4">
+        <section class="dashboard-panel h-100">
+            <h2 class="h6 mb-2">Resumen operativo</h2>
+            <div class="dashboard-summary-row">
+                <span>Compras pendientes</span>
+                <strong>@Model.ComprasPendientes</strong>
+            </div>
+            <div class="dashboard-summary-row">
+                <span>Ventas este mes</span>
+                <strong>@Model.VentasMesCantidad</strong>
+            </div>
+            <div class="dashboard-summary-row">
+                <span>Compras recibidas este mes</span>
+                <strong>@Model.ComprasRecibidasMesCantidad</strong>
+            </div>
+            <div class="dashboard-summary-row">
+                <span>Alertas de existencias</span>
+                <strong class="@(Model.AlertasExistencia > 0 ? "text-danger" : "text-success")">@Model.AlertasExistencia</strong>
+            </div>
+            <p class="text-muted small mb-0 mt-2">Las compras canceladas no se incluyen en los totales ni en la grafica.</p>
+        </section>
+    </div>
+</div>
+
+<div class="row g-3 mb-3">
+    <div class="col-12 col-xl-6">
+        <section class="dashboard-panel h-100">
+            <h2 class="h6 mb-2">Ventas recientes</h2>
+            @if (Model.VentasRecientes.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Factura</th>
+                                <th>Cliente</th>
+                                <th>Fecha</th>
+                                <th class="text-end">Total HNL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var venta in Model.VentasRecientes)
+                            {
+                                <tr>
+                                    <td>@venta.NumeroFactura</td>
+                                    <td>@venta.Cliente</td>
+                                    <td>@venta.Fecha.ToString("dd/MM/yyyy")</td>
+                                    <td class="text-end text-nowrap">@venta.TotalHnl.ToString("N2", culture)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="dashboard-empty-state">Todavia no hay ventas registradas.</div>
+            }
+        </section>
+    </div>
+
+    <div class="col-12 col-xl-6">
+        <section class="dashboard-panel h-100">
+            <h2 class="h6 mb-2">Compras recientes</h2>
+            @if (Model.ComprasRecientes.Count > 0)
+            {
+                <div class="table-responsive">
+                    <table class="table table-sm align-middle mb-0">
+                        <thead>
+                            <tr>
+                                <th>Compra</th>
+                                <th>Proveedor</th>
+                                <th>Fecha</th>
+                                <th>Estado</th>
+                                <th class="text-end">Total HNL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var compra in Model.ComprasRecientes)
+                            {
+                                <tr>
+                                    <td>@compra.NumeroCompra</td>
+                                    <td>@compra.Proveedor</td>
+                                    <td>@compra.Fecha.ToString("dd/MM/yyyy")</td>
+                                    <td>
+                                        <span class="badge @(compra.Estado == "Recibida" ? "text-bg-success" : "text-bg-warning")">
+                                            @compra.Estado
+                                        </span>
+                                    </td>
+                                    <td class="text-end text-nowrap">@compra.TotalHnl.ToString("N2", culture)</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="dashboard-empty-state">Todavia no hay compras registradas.</div>
+            }
+        </section>
+    </div>
+</div>
+
+<section class="dashboard-panel mb-3">
+    <div class="dashboard-panel-heading">
+        <div>
+            <h2 class="h6 mb-1">Existencias que requieren atencion</h2>
+            <p class="text-muted small mb-0">Hasta 5 productos al minimo o por debajo, por sucursal</p>
+        </div>
+        <a asp-controller="Inventarios" asp-action="Index" class="btn btn-sm btn-outline-primary">Ver inventario</a>
+    </div>
+    @if (Model.AlertasRecientes.Count > 0)
+    {
+        <div class="table-responsive">
+            <table class="table table-sm align-middle mb-0">
+                <thead>
+                    <tr>
+                        <th>Producto</th>
+                        <th>Sucursal</th>
+                        <th class="text-end">Existencia</th>
+                        <th class="text-end">Minimo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var alerta in Model.AlertasRecientes)
+                    {
+                        <tr class="table-danger">
+                            <td>@alerta.Producto</td>
+                            <td>@alerta.Sucursal</td>
+                            <td class="text-end">@alerta.Existencia</td>
+                            <td class="text-end">@alerta.ExistenciaMinima</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="dashboard-empty-state">No hay alertas de inventario.</div>
+    }
+</section>

@@ -1,0 +1,52 @@
+@model IEnumerable<ErpUnicah.Models.Proveedor>
+
+@{
+    ViewData["Title"] = "Proveedores";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1>Proveedores</h1>
+    <div>
+        <a asp-controller="CategoriasProveedor" asp-action="Index" class="btn btn-outline-secondary">Categorias</a>
+        <a asp-action="Create" class="btn btn-primary">Nuevo proveedor</a>
+    </div>
+</div>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success">@TempData["Mensaje"]</div>
+}
+
+<div class="table-responsive">
+    <table class="table table-striped align-middle">
+        <thead>
+            <tr>
+                <th>RTN</th>
+                <th>Nombre</th>
+                <th>Categoria</th>
+                <th>Correo electronico</th>
+                <th>Telefono</th>
+                <th>Estado</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var proveedor in Model)
+            {
+                <tr>
+                    <td>@proveedor.RTN</td>
+                    <td>@proveedor.Nombre</td>
+                    <td>@proveedor.CategoriaProveedor?.Nombre</td>
+                    <td>@proveedor.CorreoElectronico</td>
+                    <td>@proveedor.Telefono</td>
+                    <td>@proveedor.Estado</td>
+                    <td class="text-nowrap">
+                        <a asp-action="Details" asp-route-id="@proveedor.Id" class="btn btn-sm btn-info">Detalles</a>
+                        <a asp-action="Edit" asp-route-id="@proveedor.Id" class="btn btn-sm btn-warning">Editar</a>
+                        <a asp-action="Delete" asp-route-id="@proveedor.Id" class="btn btn-sm btn-danger">Eliminar</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

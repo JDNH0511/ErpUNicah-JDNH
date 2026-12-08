@@ -1,0 +1,359 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus, .btn:active:focus, .btn-link.nav-link:focus, .form-control:focus, .form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  position: relative;
+  min-height: 100%;
+}
+
+body {
+  margin-bottom: 60px;
+}
+
+.sidebar {
+  position: fixed;
+  inset: 0 auto 0 0;
+  z-index: 1030;
+  width: 240px;
+  padding: 1rem;
+  overflow-y: auto;
+  background: #1f2937;
+  color: #fff;
+  box-shadow: 0 0.25rem 1rem rgba(0, 0, 0, 0.18);
+  transform: translateX(-100%);
+  transition: transform 0.25s ease;
+}
+
+.sidebar.show {
+  transform: translateX(0);
+}
+
+.sidebar-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.sidebar-brand {
+  display: block;
+  padding: 0.5rem 0.75rem 1.25rem;
+  color: #fff;
+  font-size: 1.25rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.sidebar-close {
+  border: 0;
+  background: transparent;
+  color: #d1d5db;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.sidebar-close:hover,
+.sidebar-close:focus {
+  color: #fff;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.sidebar-nav a {
+  display: block;
+  padding: 0.75rem 0.9rem;
+  border-radius: 0.5rem;
+  color: #d1d5db;
+  text-decoration: none;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a:focus {
+  background: #374151;
+  color: #fff;
+}
+
+.sidebar-account {
+  display: grid;
+  gap: 0.4rem;
+  margin-top: 1rem;
+  padding: 1rem 0.75rem 0;
+  border-top: 1px solid #4b5563;
+}
+
+.sidebar-account-email {
+  overflow-wrap: anywhere;
+  color: #fff;
+  font-size: 0.9rem;
+}
+
+.sidebar-account-role {
+  color: #d1d5db;
+  font-size: 0.8rem;
+}
+
+.main-content {
+  min-height: calc(100vh - 60px);
+  margin-left: 0;
+  padding: 1.5rem;
+  padding-top: 5.5rem;
+}
+
+.main-content.auth-content {
+  padding-top: 2rem;
+}
+
+.dashboard-heading,
+.dashboard-panel-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.dashboard-heading {
+  margin-bottom: 1rem;
+}
+
+.dashboard-date {
+  color: #6b7280;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.dashboard-stat-card,
+.dashboard-panel {
+  height: 100%;
+  padding: 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.7rem;
+  background: #fff;
+  box-shadow: 0 0.2rem 0.75rem rgba(15, 23, 42, 0.05);
+}
+
+.dashboard-stat-card {
+  display: flex;
+  min-height: 120px;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.dashboard-stat-label {
+  color: #6b7280;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.dashboard-stat-value {
+  color: #111827;
+  font-size: clamp(1.4rem, 2.5vw, 1.75rem);
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.dashboard-stat-note {
+  color: #6b7280;
+  font-size: 0.75rem;
+}
+
+.dashboard-stat-sales {
+  border-left: 4px solid #2563eb;
+}
+
+.dashboard-stat-purchases {
+  border-left: 4px solid #16a34a;
+}
+
+.dashboard-stat-warning {
+  border-left: 4px solid #dc2626;
+}
+
+.dashboard-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  color: #4b5563;
+  font-size: 0.75rem;
+}
+
+.dashboard-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dashboard-legend-dot {
+  display: inline-block;
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 50%;
+}
+
+.dashboard-chart {
+  display: flex;
+  align-items: stretch;
+  gap: 0.6rem;
+  min-height: 180px;
+  padding: 1rem 0.5rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-chart-month {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dashboard-chart-bars {
+  display: flex;
+  width: 100%;
+  height: 145px;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.dashboard-chart-bar {
+  width: min(32%, 2rem);
+  min-height: 0;
+  border-radius: 0.3rem 0.3rem 0 0;
+  transition: height 0.2s ease;
+}
+
+.dashboard-chart-sales {
+  background-color: #2563eb;
+}
+
+.dashboard-chart-purchases {
+  background-color: #16a34a;
+}
+
+.dashboard-chart-label {
+  padding-bottom: 0.35rem;
+  color: #6b7280;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+}
+
+.dashboard-summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.dashboard-summary-row:last-of-type {
+  border-bottom: 0;
+}
+
+.dashboard-empty-state {
+  padding: 1.5rem 0.75rem;
+  color: #6b7280;
+  text-align: center;
+}
+
+.dashboard-panel .table {
+  font-size: 0.85rem;
+}
+
+@media (max-width: 575.98px) {
+  .dashboard-heading,
+  .dashboard-panel-heading {
+    flex-direction: column;
+  }
+
+  .dashboard-chart {
+    gap: 0.25rem;
+  }
+}
+
+.menu-toolbar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 1020;
+  height: 56px;
+  background: #fff;
+  border-bottom: 1px solid #dee2e6;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.08);
+}
+
+.sidebar-toggle {
+  position: fixed;
+  top: 0.45rem;
+  right: 0.75rem;
+  z-index: 1040;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 42px;
+  padding: 0 0.8rem;
+  border: 0;
+  border-radius: 0.4rem;
+  background: #fff;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.15);
+  color: #1f2937;
+  font-weight: 600;
+}
+
+.sidebar-toggle.is-hidden {
+  display: none;
+}
+
+.menu-icon {
+  font-size: 1.15rem;
+  line-height: 1;
+}
+
+.sidebar-overlay {
+  display: none;
+}
+
+.sidebar-overlay.show {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 1025;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.employee-thumbnail {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.employee-photo-preview {
+  max-width: 180px;
+  max-height: 220px;
+  border-radius: 0.5rem;
+  object-fit: cover;
+}
+
+.form-floating > .form-control-plaintext::placeholder, .form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder, .form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}

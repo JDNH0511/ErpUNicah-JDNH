@@ -1,0 +1,22 @@
+@model ErpUnicah.Models.Proveedor
+
+@{
+    ViewData["Title"] = "Detalles del proveedor";
+}
+
+<h1>Detalles del proveedor</h1>
+<hr />
+
+<dl class="row">
+    <dt class="col-sm-3">RTN</dt><dd class="col-sm-9">@Model.RTN</dd>
+    <dt class="col-sm-3">Nombre</dt><dd class="col-sm-9">@Model.Nombre</dd>
+    <dt class="col-sm-3">Categoria</dt><dd class="col-sm-9">@Model.CategoriaProveedor?.Nombre</dd>
+    <dt class="col-sm-3">Sitio web</dt><dd class="col-sm-9">@Model.SitioWeb</dd>
+    <dt class="col-sm-3">Correo electronico</dt><dd class="col-sm-9">@Model.CorreoElectronico</dd>
+    <dt class="col-sm-3">Telefono</dt><dd class="col-sm-9">@Model.Telefono</dd>
+    <dt class="col-sm-3">Direccion</dt><dd class="col-sm-9">@Model.Direccion</dd>
+    <dt class="col-sm-3">Estado</dt><dd class="col-sm-9">@Model.Estado</dd>
+</dl>
+
+<a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-warning">Editar</a>
+<a asp-action="Index" class="btn btn-secondary">Volver</a>
